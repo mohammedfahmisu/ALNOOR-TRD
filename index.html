@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تطبيق الحسابات</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📊 نظام الحسابات</h1>
+    <nav>
+      <button onclick="navigate('dashboard')">الرئيسية</button>
+      <button onclick="navigate('sales')">فواتير البيع</button>
+      <button onclick="navigate('purchases')">فواتير الشراء</button>
+      <button onclick="navigate('payments')">الدفعات</button>
+      <button onclick="navigate('reports')">التقارير</button>
+      <button onclick="backupData()">💾 نسخة احتياطية</button>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section id="dashboard" class="page active">
+      <h2>لوحة التحكم</h2>
+      <div id="profit-summary"></div>
+    </section>
+
+    <section id="sales" class="page">
+      <h2>فواتير البيع</h2>
+      <form id="sales-form" onsubmit="saveInvoice(event, 'sales')">
+        <label>رقم الفاتورة: <span id="sales-invoice-number"></span></label><br>
+        <label>العميل: <input type="text" id="sales-client" required></label><br>
+        <label>طريقة الدفع:
+          <select id="sales-payment-method">
+            <option>نقدي</option>
+            <option>آجل</option>
+            <option>شيك</option>
+          </select>
+        </label><br>
+        <label>الصنف: <input type="text" id="sales-item" required></label><br>
+        <label>الكمية: <input type="number" id="sales-qty" required></label><br>
+        <label>السعر: <input type="number" id="sales-price" required></label><br>
+        <button type="submit">💾 حفظ الفاتورة</button>
+      </form>
+      <div id="sales-list"></div>
+    </section>
+
+    <section id="purchases" class="page">
+      <h2>فواتير الشراء</h2>
+      <form id="purchases-form" onsubmit="saveInvoice(event, 'purchases')">
+        <label>رقم الفاتورة: <span id="purchases-invoice-number"></span></label><br>
+        <label>المورد: <input type="text" id="purchases-supplier" required></label><br>
+        <label>طريقة الدفع:
+          <select id="purchases-payment-method">
+            <option>نقدي</option>
+            <option>آجل</option>
+            <option>شيك</option>
+          </select>
+        </label><br>
+        <label>الصنف: <input type="text" id="purchases-item" required></label><br>
+        <label>الكمية: <input type="number" id="purchases-qty" required></label><br>
+        <label>السعر: <input type="number" id="purchases-price" required></label><br>
+        <button type="submit">💾 حفظ الفاتورة</button>
+      </form>
+      <div id="purchases-list"></div>
+    </section>
+
+    <section id="payments" class="page">
+      <h2>الدفعات</h2>
+      <form id="payments-form" onsubmit="savePayment(event)">
+        <label>الطرف: <input type="text" id="payment-party" required></label><br>
+        <label>المبلغ: <input type="number" id="payment-amount" required></label><br>
+        <label>طريقة الدفع:
+          <select id="payment-method">
+            <option>نقدي</option>
+            <option>آجل</option>
+            <option>شيك</option>
+          </select>
+        </label><br>
+        <button type="submit">💾 حفظ الدفعة</button>
+      </form>
+      <div id="payments-list"></div>
+    </section>
+
+    <section id="reports" class="page">
+      <h2>التقارير</h2>
+      <button onclick="generateProfitReport()">📈 كشف الأرباح</button>
+      <div id="reports-output"></div>
+    </section>
+  </main>
+</body>
+</html>
